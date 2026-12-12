@@ -1,0 +1,21 @@
+---
+layout: default
+title: Home
+---
+{% assign s = site.data.site %}
+<section class="hero">
+  {% if s.photo != "" %}<img class="hero-photo" src="{{ s.photo | relative_url }}" alt="{{ s.name }}">{% endif %}
+  <h1>{{ s.name }}</h1>
+  <p class="tagline">{{ s.tagline }}</p>
+  {% if s.intro != "" %}<div class="intro">{{ s.intro | markdownify }}</div>{% endif %}
+</section>
+{% if site.posts.size > 0 %}
+<section class="recent">
+  <h2>Latest posts</h2>
+  <ul class="post-list">
+  {% for post in site.posts limit:3 %}
+    <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a> <span class="meta">{{ post.date | date: "%b %-d, %Y" }}</span></li>
+  {% endfor %}
+  </ul>
+</section>
+{% endif %}

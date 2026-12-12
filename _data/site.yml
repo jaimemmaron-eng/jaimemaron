@@ -1,0 +1,9 @@
+# Edit these in Pages CMS under "Site settings".
+name: "Jaime Maron"
+tagline: "PMP MBA (She/Her)"
+intro: ""
+photo: ""
+nav:
+  - { label: "Home", url: "/" }
+  - { label: "Blog", url: "/blog/" }
+links: []

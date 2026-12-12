@@ -1,0 +1,7 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; {{ 'now' | date: '%Y' }} {{ site.data.site.name }}
+    {% for link in site.data.site.links %} · <a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}
+    · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></p>
+  </div>
+</footer>

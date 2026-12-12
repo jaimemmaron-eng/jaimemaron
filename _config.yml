@@ -1,0 +1,20 @@
+title: "Jaime Maron"
+description: "PMP MBA (She/Her)"
+url: "https://jaimemaron.com"
+baseurl: ""
+permalink: /blog/:year/:month/:day/:title/
+markdown: kramdown
+timezone: America/New_York
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "pages" }
+    values: { layout: page }
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

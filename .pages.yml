@@ -1,0 +1,57 @@
+# Pages CMS settings: sign in at https://app.pagescms.org with GitHub to write posts and edit pages.
+media:
+  input: images
+  output: /images
+
+content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [ title, date ]
+      sort: [ date ]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: description, label: "Short summary (shows on the blog list)", type: text }
+      - { name: image, label: Main photo, type: image }
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: body, label: Post, type: rich-text }
+
+  - name: pages
+    label: Pages
+    type: collection
+    path: pages
+    filename: "{primary}.md"
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: permalink, label: "Web address (like /about/)", type: string, required: true }
+      - { name: body, label: Page, type: rich-text }
+
+  - name: site
+    label: Site settings
+    type: file
+    path: _data/site.yml
+    format: yaml
+    fields:
+      - { name: name, label: Name, type: string }
+      - { name: tagline, label: Tagline, type: string }
+      - { name: intro, label: Intro on the home page, type: text }
+      - { name: photo, label: Photo on the home page, type: image }
+      - name: nav
+        label: Menu
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Menu text, type: string }
+          - { name: url, label: "Link (like /about/)", type: string }
+      - name: links
+        label: Footer links (LinkedIn and others)
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Text, type: string }
+          - { name: url, label: Link, type: string }
