@@ -1,21 +1,20 @@
 ---
 layout: default
-title: Home
 ---
-{% assign s = site.data.site %}
+{% assign h = site.data.site.hero %}
 <section class="hero">
-  {% if s.photo != "" %}<img class="hero-photo" src="{{ s.photo | relative_url }}" alt="{{ s.name }}">{% endif %}
-  <h1>{{ s.name }}</h1>
-  <p class="tagline">{{ s.tagline }}</p>
-  {% if s.intro != "" %}<div class="intro">{{ s.intro | markdownify }}</div>{% endif %}
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="hero-greeting">{{ h.greeting }}</p>
+      <h1>{{ h.heading }}<br><span class="accent">{{ h.role }}</span></h1>
+      <p class="hero-line">{{ h.text }}</p>
+      {% if h.button_label %}<a class="button" href="{{ h.button_link }}">{{ h.button_label }}</a>{% endif %}
+    </div>
+    {% if h.photo %}<img class="hero-photo" src="{{ h.photo | relative_url }}" alt="{{ site.data.site.name }}">{% endif %}
+  </div>
 </section>
 {% if site.posts.size > 0 %}
-<section class="recent">
-  <h2>Latest posts</h2>
-  <ul class="post-list">
-  {% for post in site.posts limit:3 %}
-    <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a> <span class="meta">{{ post.date | date: "%b %-d, %Y" }}</span></li>
-  {% endfor %}
-  </ul>
+<section class="cards wrap">
+  {% for post in site.posts limit:6 %}{% include post-card.html post=post %}{% endfor %}
 </section>
 {% endif %}

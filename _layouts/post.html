@@ -1,10 +1,14 @@
 ---
 layout: default
 ---
-<article class="post">
-  <h1>{{ page.title }}</h1>
-  <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.tags.size > 0 %} · {{ page.tags | join: ", " }}{% endif %}</p>
-  {% if page.image %}<img class="post-image" src="{{ page.image | relative_url }}" alt="">{% endif %}
-  {{ content }}
+<article class="entry">
+  {% if page.image %}<img class="entry-image" src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' | escape }}">{% endif %}
+  <div class="entry-meta">
+    <span class="card-cat">{{ page.categories | first | default: "Blog" }}</span>
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+  </div>
+  <h1 class="entry-title">{{ page.title }}</h1>
+  <div class="entry-content">{% include body.html html=content %}</div>
+  {% if page.tags.size > 0 %}<p class="entry-tags">Tags: {{ page.tags | join: ", " }}</p>{% endif %}
   <p class="back"><a href="{{ '/blog/' | relative_url }}">&larr; All posts</a></p>
 </article>

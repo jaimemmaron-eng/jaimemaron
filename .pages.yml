@@ -18,6 +18,8 @@ content:
       - { name: date, label: Date, type: date, required: true }
       - { name: description, label: "Short summary (shows on the blog list)", type: text }
       - { name: image, label: Main photo, type: image }
+      - { name: image_alt, label: "Main photo description (for screen readers)", type: string }
+      - { name: categories, label: Category, type: string, list: true }
       - { name: tags, label: Tags, type: string, list: true }
       - { name: body, label: Post, type: rich-text }
 
@@ -29,6 +31,8 @@ content:
     fields:
       - { name: title, label: Title, type: string, required: true }
       - { name: permalink, label: "Web address (like /about/)", type: string, required: true }
+      - { name: photo, label: Photo on the right (optional), type: image }
+      - { name: photo_caption, label: Photo caption, type: string }
       - { name: body, label: Page, type: rich-text }
 
   - name: site
@@ -38,9 +42,19 @@ content:
     format: yaml
     fields:
       - { name: name, label: Name, type: string }
-      - { name: tagline, label: Tagline, type: string }
-      - { name: intro, label: Intro on the home page, type: text }
-      - { name: photo, label: Photo on the home page, type: image }
+      - { name: tagline, label: Tagline under your name, type: string }
+      - { name: email, label: Email, type: string }
+      - name: hero
+        label: Home page intro
+        type: object
+        fields:
+          - { name: greeting, label: Small line on top, type: string }
+          - { name: heading, label: Headline, type: string }
+          - { name: role, label: Pink line, type: string }
+          - { name: text, label: Sentence under it, type: string }
+          - { name: button_label, label: Button text, type: string }
+          - { name: button_link, label: Button link, type: string }
+          - { name: photo, label: Round photo, type: image }
       - name: nav
         label: Menu
         type: object
@@ -48,10 +62,3 @@ content:
         fields:
           - { name: label, label: Menu text, type: string }
           - { name: url, label: "Link (like /about/)", type: string }
-      - name: links
-        label: Footer links (LinkedIn and others)
-        type: object
-        list: true
-        fields:
-          - { name: label, label: Text, type: string }
-          - { name: url, label: Link, type: string }

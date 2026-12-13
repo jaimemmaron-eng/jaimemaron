@@ -1,9 +1,17 @@
 # Edit these in Pages CMS under "Site settings".
 name: "Jaime Maron"
-tagline: "PMP MBA (She/Her)"
-intro: ""
-photo: ""
+tagline: "PMP MBA (she/her)"
+email: "jaime.m.maron@gmail.com"
+hero:
+  greeting: "Great to meet you"
+  heading: "Hi, I'm Jaime"
+  role: "Digital Marketing Consultant"
+  text: "Making the world a better place, one gantt chart at a time"
+  button_label: "Hire me"
+  button_link: "mailto:jaime.m.maron@gmail.com?subject=You're%20Hired!"
+  photo: "/images/2023/04/jaime-maron-portrait.jpg"
 nav:
-  - { label: "Home", url: "/" }
+  - { label: "About Me", url: "/about/" }
   - { label: "Blog", url: "/blog/" }
-links: []
+  - { label: "Contact", url: "/contact/" }
+  - { label: "Resume and Experience", url: "/resume-and-experience/" }

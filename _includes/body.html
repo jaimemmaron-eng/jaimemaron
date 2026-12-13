@@ -1,0 +1,8 @@
+{%- comment -%}Post and page bodies link to /images/... ; this adds the site's base path when it has one (for example a GitHub test address).{%- endcomment -%}
+{%- if site.baseurl != "" -%}
+{%- assign src_fix = 'src="' | append: site.baseurl | append: '/' -%}
+{%- assign href_fix = 'href="' | append: site.baseurl | append: '/' -%}
+{{ include.html | replace: 'src="/', src_fix | replace: 'href="/', href_fix }}
+{%- else -%}
+{{ include.html }}
+{%- endif -%}
