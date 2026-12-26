@@ -4,8 +4,7 @@ permalink: /about/
 photo: /images/2023/04/jaime-maron-mba-pmp.jpg
 photo_caption: Jaime Maron MBA PMP
 ---
-I’m Jaime Maron (she/her) and I am a digital marketing consultant with<br>
-20 years of experience in marketing and technology. I love working through complex business challenges and working with client to deliver solutions. I’m passionate about marketing, technology, human rights, and my garden.
+Hi! I’m Jaime (she/her) and I'm a digital marketing consultant with over 20 years of experience in technology and marketing. I love working through complex business challenges and helping client deliver solutions. I’m passionate about marketing, technology, human rights, and veggie my garden.
 
 In 2006 I earned my BA in Political Science and Religious Studies from Drew University.
 
