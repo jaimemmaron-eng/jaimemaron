@@ -8,11 +8,11 @@ layout: default
     <h1>{{ h.heading }} <span class="accent">{{ h.role }}</span></h1>
     <p class="hero-line">{{ h.text }}</p>
     <div class="buttons">
-      {% if h.button_label %}<a class="pill pill-dark" href="{{ h.button_link }}">{{ h.button_label }}</a>{% endif %}
-      {% if h.button2_label %}<a class="pill pill-outline" href="{{ h.button2_link }}">{{ h.button2_label }}</a>{% endif %}
+      {% if h.button_label != blank %}<a class="pill pill-dark" href="{{ h.button_link }}">{{ h.button_label }}</a>{% endif %}
+      {% if h.button2_label != blank %}<a class="pill pill-outline" href="{{ h.button2_link }}">{{ h.button2_label }}</a>{% endif %}
     </div>
   </div>
-  {% if h.photo %}<div class="hero-photo-wrap"><img class="hero-photo" src="{{ h.photo | relative_url }}" alt="{{ s.name }}"></div>{% endif %}
+  {% if h.photo != blank %}<div class="hero-photo-wrap"><img class="hero-photo" src="{{ h.photo | relative_url }}" alt="{{ s.name }}"></div>{% endif %}
 </section>
 
 {% if s.bring.size > 0 %}
@@ -55,7 +55,7 @@ layout: default
       <h2>{{ s.speaking.heading }}</h2>
       <p>{{ s.speaking.text }}</p>
     </div>
-    {% if s.speaking.button_label %}<a class="pill pill-white" href="{{ s.speaking.button_link }}">{{ s.speaking.button_label }}</a>{% endif %}
+    {% if s.speaking.button_label != blank %}<a class="pill pill-white" href="{{ s.speaking.button_link }}">{{ s.speaking.button_label }}</a>{% endif %}
   </div>
 </section>
 {% endif %}
