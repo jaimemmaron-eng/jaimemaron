@@ -139,3 +139,15 @@ figure.alignright { width: 300px; max-width: 45%; }
   .alignleft, .alignright, figure.alignright { float: none; margin: 16px 0; max-width: 100%; }
   .hero-photo { width: 260px; height: 260px; }
 }
+
+/* Speaking page */
+.talk-topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin: 8px 0 24px; clear: both; }
+.talk-topic { border: 2px solid var(--plum); border-radius: 24px; padding: 22px 24px; }
+.talk-topic h3 { margin: 0 0 6px; font-size: 21px; }
+.talk-topic p { margin: 0; font-size: 16px; line-height: 1.55; }
+.talk-list { margin: 8px 0 24px; }
+.talk { display: flex; gap: 24px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--line); }
+.talk:last-child { border-bottom: 1px solid var(--line); }
+.talk-when { margin: 0; flex: 0 0 64px; font-family: var(--heading); font-weight: 800; font-size: 22px; color: var(--pink); }
+.talk h3 { margin: 0 0 4px; font-size: 22px; }
+.talk p { margin: 0; font-size: 16px; }
