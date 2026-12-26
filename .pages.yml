@@ -16,7 +16,7 @@ content:
     fields:
       - { name: title, label: Title, type: string, required: true }
       - { name: date, label: Date, type: date, required: true }
-      - { name: description, label: "Short summary (shows on the blog list)", type: text }
+      - { name: description, label: "Short summary (shows on the projects list)", type: text }
       - { name: image, label: Main photo, type: image }
       - { name: image_alt, label: "Main photo description (for screen readers)", type: string }
       - { name: categories, label: Category, type: string, list: true }
@@ -50,11 +50,32 @@ content:
         fields:
           - { name: greeting, label: Small line on top, type: string }
           - { name: heading, label: Headline, type: string }
-          - { name: role, label: Pink line, type: string }
+          - { name: role, label: Pink part of the headline, type: string }
           - { name: text, label: Sentence under it, type: string }
           - { name: button_label, label: Button text, type: string }
           - { name: button_link, label: Button link, type: string }
+          - { name: button2_label, label: Second button text, type: string }
+          - { name: button2_link, label: Second button link, type: string }
           - { name: photo, label: Round photo, type: image }
+      - { name: bring_heading, label: "Home: heading over the three points", type: string }
+      - name: bring
+        label: "Home: three things you bring"
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Sentence, type: string }
+      - { name: projects_heading, label: "Home: heading over latest posts", type: string }
+      - name: speaking
+        label: "Home: speaking box"
+        type: object
+        fields:
+          - { name: label, label: Small line on top, type: string }
+          - { name: heading, label: Headline, type: string }
+          - { name: text, label: Sentence, type: string }
+          - { name: button_label, label: Button text, type: string }
+          - { name: button_link, label: Button link, type: string }
+      - { name: nav_button_label, label: "Menu button text (emails you)", type: string }
       - name: nav
         label: Menu
         type: object

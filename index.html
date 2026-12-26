@@ -1,20 +1,61 @@
 ---
 layout: default
 ---
-{% assign h = site.data.site.hero %}
-<section class="hero">
-  <div class="hero-inner">
-    <div class="hero-text">
-      <p class="hero-greeting">{{ h.greeting }}</p>
-      <h1>{{ h.heading }}<br><span class="accent">{{ h.role }}</span></h1>
-      <p class="hero-line">{{ h.text }}</p>
-      {% if h.button_label %}<a class="button" href="{{ h.button_link }}">{{ h.button_label }}</a>{% endif %}
+{% assign s = site.data.site %}{% assign h = s.hero %}
+<section class="hero wrap">
+  <div class="hero-text">
+    <p class="hero-greeting">{{ h.greeting }}</p>
+    <h1>{{ h.heading }} <span class="accent">{{ h.role }}</span></h1>
+    <p class="hero-line">{{ h.text }}</p>
+    <div class="buttons">
+      {% if h.button_label %}<a class="pill pill-dark" href="{{ h.button_link }}">{{ h.button_label }}</a>{% endif %}
+      {% if h.button2_label %}<a class="pill pill-outline" href="{{ h.button2_link }}">{{ h.button2_label }}</a>{% endif %}
     </div>
-    {% if h.photo %}<img class="hero-photo" src="{{ h.photo | relative_url }}" alt="{{ site.data.site.name }}">{% endif %}
+  </div>
+  {% if h.photo %}<div class="hero-photo-wrap"><img class="hero-photo" src="{{ h.photo | relative_url }}" alt="{{ s.name }}"></div>{% endif %}
+</section>
+
+{% if s.bring.size > 0 %}
+<section class="bring wrap">
+  <h2 class="section-title">{{ s.bring_heading | default: "What I bring" }}</h2>
+  <div class="bring-grid">
+    {% for b in s.bring %}
+    <div>
+      <p class="bring-num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</p>
+      <h3>{{ b.title }}</h3>
+      <p>{{ b.text }}</p>
+    </div>
+    {% endfor %}
   </div>
 </section>
+{% endif %}
+
 {% if site.posts.size > 0 %}
-<section class="cards wrap">
-  {% for post in site.posts limit:6 %}{% include post-card.html post=post %}{% endfor %}
+<section class="latest wrap">
+  <div class="section-head">
+    <h2 class="section-title">{{ s.projects_heading | default: "Latest projects" }}</h2>
+    <a class="more" href="{{ '/blog/' | relative_url }}">All projects &rarr;</a>
+  </div>
+  <div class="latest-grid">
+    {% assign newest = site.posts | first %}{% include post-card.html post=newest featured=true %}
+    {% if site.posts.size > 1 %}
+    <div class="latest-side">
+      {% for post in site.posts offset:1 limit:2 %}{% include post-card.html post=post %}{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% if s.speaking.heading %}
+<section class="wrap">
+  <div class="speaking">
+    <div class="speaking-text">
+      <p class="speaking-label">{{ s.speaking.label }}</p>
+      <h2>{{ s.speaking.heading }}</h2>
+      <p>{{ s.speaking.text }}</p>
+    </div>
+    {% if s.speaking.button_label %}<a class="pill pill-white" href="{{ s.speaking.button_link }}">{{ s.speaking.button_label }}</a>{% endif %}
+  </div>
 </section>
 {% endif %}

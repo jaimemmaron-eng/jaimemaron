@@ -1,17 +1,32 @@
 # Edit these in Pages CMS under "Site settings".
 name: "Jaime Maron"
-tagline: "PMP MBA (she/her)"
+tagline: "PMP, MBA · she/her"
 email: "jaime.m.maron@gmail.com"
 hero:
-  greeting: "Great to meet you"
-  heading: "Hi, I'm Jaime"
-  role: "Digital Marketing Consultant"
-  text: "Making the world a better place, one gantt chart at a time"
-  button_label: "Hire me"
+  greeting: "Hi, I'm Jaime · PMP, MBA · she/her"
+  heading: "Making the world a better place,"
+  role: "one Gantt chart at a time."
+  text: "I lead web experience and strategy at ADL, and I've spent 20 years helping mission-driven organizations get technology that actually works."
+  button_label: "Work with me"
   button_link: "mailto:jaime.m.maron@gmail.com?subject=You're%20Hired!"
+  button2_label: "Book me to speak"
+  button2_link: "mailto:jaime.m.maron@gmail.com?subject=Speaking%20invitation"
   photo: "/images/2023/04/jaime-maron-portrait.jpg"
+bring_heading: "What I bring"
+bring:
+  - { title: "Websites that serve a mission", text: "Strategy and experience for sites where people learn, get help and take action." }
+  - { title: "Martech teams actually use", text: "CRM, email, ecommerce and workflow tools, chosen well and adopted for real." }
+  - { title: "Calm, certified project management", text: "PMP and an MBA in Project Management, used to bring order to busy teams." }
+projects_heading: "Latest projects"
+speaking:
+  label: "Speaking"
+  heading: "Project management, the PMP, and tech for good."
+  text: "I've spoken at Trans Tech Summit and love talking with teams and conferences."
+  button_label: "Invite me"
+  button_link: "mailto:jaime.m.maron@gmail.com?subject=Speaking%20invitation"
+nav_button_label: "Hire me"
 nav:
-  - { label: "About Me", url: "/about/" }
-  - { label: "Blog", url: "/blog/" }
+  - { label: "About", url: "/about/" }
+  - { label: "Projects", url: "/blog/" }
+  - { label: "Resume", url: "/resume-and-experience/" }
   - { label: "Contact", url: "/contact/" }
-  - { label: "Resume and Experience", url: "/resume-and-experience/" }

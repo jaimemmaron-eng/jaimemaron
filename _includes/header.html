@@ -1,11 +1,11 @@
-<header class="site-header">
-  <div class="branding">
-    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.data.site.name }}</a>
-    <p class="site-tagline">{{ site.data.site.tagline }}</p>
-  </div>
+<header class="site-header wrap">
+  <a class="site-title" href="{{ '/' | relative_url }}">{{ site.data.site.name }}</a>
   <nav class="site-nav" aria-label="Main">
     {% for item in site.data.site.nav %}
-      <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      {% assign here = false %}{% if page.url == item.url %}{% assign here = true %}{% endif %}
+      {% if item.url == '/blog/' and page.layout == 'post' %}{% assign here = true %}{% endif %}
+      <a href="{{ item.url | relative_url }}"{% if here %} aria-current="page"{% endif %}>{{ item.label }}</a>
     {% endfor %}
+    {% if site.data.site.nav_button_label %}<a class="pill pill-pink" href="mailto:{{ site.data.site.email }}">{{ site.data.site.nav_button_label }}</a>{% endif %}
   </nav>
 </header>

@@ -1,19 +1,21 @@
 ---
 layout: default
-title: Blog
+title: Latest projects
 permalink: /blog/
 ---
+<section class="title-band title-band-small">
+  <div class="wrap-narrow"><h1>{{ site.data.site.projects_heading | default: "Latest projects" }}</h1></div>
+</section>
 <div class="entry blog-list">
-  <h1 class="entry-title">Blog</h1>
-  {% if site.posts.size == 0 %}<p>No posts yet.</p>{% endif %}
+  {% if site.posts.size == 0 %}<p>Nothing here yet.</p>{% endif %}
   {% for post in site.posts %}
   <article class="blog-item">
     <div class="blog-item-text">
+      <p class="card-cat">{{ post.categories | first | replace: 'Uncategorized', 'Writing' | default: 'Writing' }} · {{ post.date | date: "%B %-d, %Y" }}</p>
       <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-      <p class="byline">{{ post.date | date: "%B %-d, %Y" }} · by {{ site.data.site.name }}</p>
-      <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 45 }}</p>
+      <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 40 }}</p>
     </div>
-    {% if post.image %}<a class="blog-thumb" href="{{ post.url | relative_url }}"><img src="{{ post.image | relative_url }}" alt="" loading="lazy"></a>{% endif %}
+    {% if post.image %}<a class="blog-thumb" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ post.image | relative_url }}" alt="" loading="lazy"></a>{% endif %}
   </article>
   {% endfor %}
 </div>

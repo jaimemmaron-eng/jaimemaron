@@ -1,14 +1,27 @@
 ---
 layout: default
 ---
-<article class="entry">
-  {% if page.image %}<img class="entry-image" src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' | escape }}">{% endif %}
-  <div class="entry-meta">
-    <span class="card-cat">{{ page.categories | first | default: "Blog" }}</span>
-    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+{% assign words = content | strip_html | number_of_words %}{% assign mins = words | divided_by: 200 | at_least: 1 %}
+<section class="title-band">
+  <div class="wrap-narrow">
+    <p class="tag tag-pink">{{ page.categories | first | replace: 'Uncategorized', 'Writing' | default: 'Writing' }} · {{ page.date | date: "%b %-d, %Y" }} · {{ mins }} min read</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="dek">{{ page.description }}</p>{% endif %}
   </div>
-  <h1 class="entry-title">{{ page.title }}</h1>
+</section>
+{% if page.image %}<div class="wrap-narrow band-image"><img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' | escape }}"></div>{% endif %}
+<article class="entry post">
   <div class="entry-content">{% include body.html html=content %}</div>
-  {% if page.tags.size > 0 %}<p class="entry-tags">Tags: {{ page.tags | join: ", " }}</p>{% endif %}
-  <p class="back"><a href="{{ '/blog/' | relative_url }}">&larr; All posts</a></p>
+  {% if page.tags.size > 0 %}<p class="entry-tags">{% for t in page.tags %}<span class="tag tag-outline">#{{ t }}</span>{% endfor %}</p>{% endif %}
+  <div class="author">
+    {% if site.data.site.hero.photo %}<img src="{{ site.data.site.hero.photo | relative_url }}" alt="{{ site.data.site.name }}">{% endif %}
+    <div>
+      <p class="author-name">Written by {{ site.data.site.name }}</p>
+      <p>I lead web experience and strategy at ADL and write about tech for good, project management, and what I build.</p>
+    </div>
+  </div>
+  <nav class="prev-next" aria-label="More posts">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">&larr; {{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+    {% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title }} &rarr;</a>{% endif %}
+  </nav>
 </article>
