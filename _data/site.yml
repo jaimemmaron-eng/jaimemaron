@@ -9,8 +9,8 @@ hero:
   text: "I lead web experience and strategy at ADL, and I've spent 20 years helping mission-driven organizations get technology that actually works."
   button_label: "Work with me"
   button_link: "mailto:jaime.m.maron@gmail.com?subject=You're%20Hired!"
-  button2_label: "Book me to speak"
-  button2_link: "mailto:jaime.m.maron@gmail.com?subject=Speaking%20invitation"
+  button2_label: ""
+  button2_link: ""
   photo: "/images/2023/04/jaime-maron-portrait.jpg"
 bring_heading: "What I bring"
 bring:
