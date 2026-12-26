@@ -1,3 +1,6 @@
 <footer class="site-footer">
-  <p>&copy; {{ 'now' | date: '%Y' }} {{ site.data.site.name }} · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></p>
+  <div class="wrap footer-inner">
+    <span>&copy; {{ 'now' | date: '%Y' }} {{ site.data.site.name }} · PMP, MBA</span>
+    <span class="footer-links"><a href="mailto:{{ site.data.site.email }}">Email</a><a href="{{ '/feed.xml' | relative_url }}">RSS</a></span>
+  </div>
 </footer>
