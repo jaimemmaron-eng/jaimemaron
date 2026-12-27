@@ -1,0 +1,97 @@
+# Sveltia CMS settings for jaimemaron.com. Open the editor at https://jaimemaron.com/admin/
+backend:
+  name: github
+  repo: jaimemmaron-eng/jaimemaron
+  branch: main
+  squash_merges: true
+  # base_url: (address of your sign-in helper on Cloudflare, added once it exists)
+
+# New posts and edits wait as drafts until you press Publish.
+publish_mode: editorial_workflow
+
+site_url: https://jaimemaron.com
+display_url: https://jaimemaron.com
+
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: posts
+    label: Blog posts
+    label_singular: Blog post
+    folder: _posts
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}}"
+    sortable_fields: [date, title]
+    preview_path: "blog/{{year}}/{{month}}/{{day}}/{{slug}}/"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+      - { name: description, label: "Short summary (shows on the projects list)", widget: text, required: false }
+      - { name: image, label: Main photo, widget: image, required: false }
+      - { name: image_alt, label: "Main photo description (for screen readers)", widget: string, required: false }
+      - { name: categories, label: Category, widget: list, required: false, default: [Writing] }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: body, label: Post, widget: richtext }
+
+  - name: pages
+    label: Pages
+    label_singular: Page
+    folder: pages
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: permalink, label: "Web address (like /about/)", widget: string }
+      - { name: photo, label: Photo on the right (optional), widget: image, required: false }
+      - { name: photo_caption, label: Photo caption, widget: string, required: false }
+      - { name: body, label: Page, widget: richtext }
+
+  - name: settings
+    label: Site settings
+    files:
+      - name: site
+        label: Home page and menu
+        file: _data/site.yml
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: tagline, label: Tagline under your name, widget: string }
+          - { name: email, label: Email, widget: string }
+          - name: hero
+            label: Home page intro
+            widget: object
+            fields:
+              - { name: greeting, label: Small line on top, widget: string }
+              - { name: heading, label: Headline, widget: string }
+              - { name: role, label: Pink part of the headline, widget: string }
+              - { name: text, label: Sentence under it, widget: text }
+              - { name: button_label, label: Button text, widget: string, required: false }
+              - { name: button_link, label: Button link, widget: string, required: false }
+              - { name: button2_label, label: Second button text, widget: string, required: false }
+              - { name: button2_link, label: Second button link, widget: string, required: false }
+              - { name: photo, label: Round photo, widget: image }
+          - { name: bring_heading, label: "Home: heading over the three points", widget: string }
+          - name: bring
+            label: "Home: three things you bring"
+            widget: list
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Sentence, widget: text }
+          - { name: projects_heading, label: "Home: heading over latest posts", widget: string }
+          - name: speaking
+            label: "Home: speaking box"
+            widget: object
+            fields:
+              - { name: label, label: Small line on top, widget: string }
+              - { name: heading, label: Headline, widget: string }
+              - { name: text, label: Sentence, widget: text }
+              - { name: button_label, label: Button text, widget: string }
+              - { name: button_link, label: Button link, widget: string }
+          - { name: nav_button_label, label: "Menu button text (emails you)", widget: string }
+          - name: nav
+            label: Menu
+            widget: list
+            fields:
+              - { name: label, label: Menu text, widget: string }
+              - { name: url, label: "Link (like /about/)", widget: string }
