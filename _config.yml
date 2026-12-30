@@ -2,6 +2,8 @@ title: "Jaime Maron"
 description: "PMP MBA (She/Her)"
 url: "https://jaimemaron.com"
 baseurl: ""
+# While this line is here, every page sends visitors to this address. Delete it to bring the site back.
+redirect_to: "https://www.linkedin.com/in/jaimemaron/"
 permalink: /blog/:year/:month/:day/:title/
 markdown: kramdown
 timezone: America/New_York

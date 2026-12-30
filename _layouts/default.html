@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  {% if site.redirect_to and site.redirect_to != "" %}<meta http-equiv="refresh" content="0; url={{ site.redirect_to }}">
+  <meta name="robots" content="noindex">
+  <script>window.location.replace({{ site.redirect_to | jsonify }});</script>{% endif %}
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-5FJYMSE0WC"></script>
   <script>
